@@ -22,8 +22,8 @@ When instantiating a `SessionExtension` configuration is pulled from explicitly 
   
   If no default is provided, a `MemorySession` instance will be automatically constructed and utilized, and **a warning emitted** as sessions will not persist beyond an application process restart.
 
-* #### `expires` — `timedelta` or _integer number of hours_ — 📖 `WEBCORE_SESSION_EXPIRES`  
-  The maximum lifetime of an abandoned session; one that has not been accessed after this duration will be automatically culled. Also used as the default cookie `max_age`, if set.
+* #### `expires` — `timedelta` or _integer_ — 📖 `WEBCORE_SESSION_EXPIRES`  
+  The maximum lifetime of an abandoned session; one that has not been accessed after this duration will be automatically culled. Also used as the default cookie `max_age`, if set.  Integers represent the number of hours.
 
 * #### `cookie` — _dictionary/mapping_ — 📖 Multiple  
   Cookie settings, to be passed through as arguments to the [`context.response.set_cookie`](https://docs.pylonsproject.org/projects/webob/en/stable/api/response.html#webob.response.Response.set_cookie) WebOb helper. For documentation on these valid members, please reference that WebOb documentation. These include:
