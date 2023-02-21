@@ -12,20 +12,20 @@ When instantiating a `SessionExtension` configuration is pulled from explicitly 
 
 ### Configuration
 
-* #### `secret` — _string_ — 📖 `WEBCORE_SESSION_SECRET`  
+* `secret` — _string_ — 📖 `WEBCORE_SESSION_SECRET`  
   An application-secret value used as the cryptographic basis for cookie validation. Must be set to a reasonably large random, but consistent value in production environments. Can be changed to invalidate all active sessions simultaneously.
 
   In development, if unset, a suitable random value will be generated on each application startup. In production environments, omitting a secret is a **fatal error**.
 
-* #### `default` — _session implementation_  
+* `default` — _session implementation_  
   An object implementing the session interface to be used as the "root level" of the `context.session`.  This becomes the target of otherwise unknown attribute access to the `context.session` object, e.g. ones that are not other named session back-ends.
   
   If no default is provided, a `MemorySession` instance will be automatically constructed and utilized, and **a warning emitted** as sessions will not persist beyond an application process restart.
 
-* #### `expires` — `timedelta` or _integer_ — 📖 `WEBCORE_SESSION_EXPIRES`  
+* `expires` — `timedelta` or _integer_ — 📖 `WEBCORE_SESSION_EXPIRES`  
   The maximum lifetime of an abandoned session; one that has not been accessed after this duration will be automatically culled. Also used as the default cookie `max_age`, if set.  Integers represent the number of hours.
 
-* #### `cookie` — _dictionary/mapping_ — 📖 Multiple  
+* `cookie` — _dictionary/mapping_ — 📖 Multiple  
   Cookie settings, to be passed through as arguments to the [`context.response.set_cookie`](https://docs.pylonsproject.org/projects/webob/en/stable/api/response.html#webob.response.Response.set_cookie) WebOb helper. For documentation on these valid members, please reference that WebOb documentation. These include:
 
   * `path` — _string_ — 📖 `WEBCORE_SESSION_PATH`
