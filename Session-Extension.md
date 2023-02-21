@@ -37,9 +37,9 @@ When instantiating a `SessionExtension` configuration is pulled from explicitly 
   * `secure` — _boolean_ — 📖 `WEBCORE_SESSION_SECURE`
   * `samesite` — _string enum_ — 📖 `WEBCORE_SESSION_SAMESITE`
 
-* #### `refresh` — _boolean_ — 📖 `WEBCORE_SESSION_REFRESH`
+* `refresh` — _boolean_ — 📖 `WEBCORE_SESSION_REFRESH`
   If a valid session is detected, automatically "refresh" the cookie to ensure it has an updated expiry time, and extend the lifetime of the underlying session to match. Set this to a falsy value if you wish your sessions to have a fixed lifespan from the point of initial creation, otherwise sessions will only "expire" after being abandoned for this duration.
 
-* #### Named _Session Implementations_
+* Named _Session Implementations_
   Additional keyword arguments to the constructor are interpreted as named session implementation instances, to be bound as attributes to the `context.session` object for use during the request.
 
